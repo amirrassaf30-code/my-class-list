@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه اسامی</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Vazirmatn', Tahoma;
+    background: linear-gradient(135deg,#101827,#172b46);
+    min-height: 100vh;
+    color: white;
+    padding: 35px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    border-radius: 23px;
+    background: linear-gradient(135deg,#1bc9ac,#168b9a);
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 35px #1bc9ac44;
+}
+
+h1 {
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.subtitle {
+    color: #9eb4d1;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin-top: 45px;
+}
+
+.choice {
+    padding: 35px 15px;
+    border: 1px solid #ffffff20;
+    border-radius: 23px;
+    background: #ffffff0b;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .3s;
+}
+
+.choice:hover {
+    transform: translateY(-8px);
+    background: #ffffff16;
+    border-color: #55d6be;
+}
+
+.choice .icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.choice h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.choice p {
+    color: #9eb4d1;
+    font-size: 13px;
+}
+
+.count {
+    display: inline-block;
+    background: #1bc9ac22;
+    color: #55d6be;
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.page {
+    display: none;
+    animation: appear .5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+.back {
+    border: 1px solid #ffffff30;
+    background: #ffffff10;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.back:hover {
+    background: #ffffff25;
+}
+
+.search {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #354d6b;
+    border-radius: 14px;
+    background: #1d304a;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    margin: 25px 0 18px;
+}
+
+.search:focus {
+    border-color: #55d6be;
+    box-shadow: 0 0 0 3px #55d6be22;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    flex: 1;
+    background: #213653;
+    border: 1px solid #344d6c;
+    padding: 14px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: #55d6be;
+}
+
+.stat span {
+    font-size: 12px;
+    color: #b7c8dc;
+}
+
+.table-box {
+    background: white;
+    color: #26364a;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px #0005;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: linear-gradient(90deg,#176c78,#258e91);
+    color: white;
+}
+
+th,td {
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+td {
+    border-bottom: 1px solid #edf0f4;
+}
+
+tbody tr:nth-child(even) {
+    background: #f3f8fa;
+}
+
+tbody tr:hover {
+    background: #dff7f2;
+}
+
+.number {
+    color: #168b83;
+    font-weight: 800;
+}
+
+.name {
+    font-weight: 600;
+}
+
+.empty {
+    display: none;
+    padding: 30px;
+    text-align: center;
+    color: #77869a;
+}
+
+.footer {
+    text-align: center;
+    color: #8195ad;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(15px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:500px) {
+    h1 {font-size:23px}
+    .choices {gap:10px}
+    .choice {padding:25px 8px}
+    .choice h2 {font-size:15px}
+    th,td {padding:12px 6px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- صفحه انتخاب -->
+
+<section id="home" class="page active">
+
+    <div class="header">
+        <div class="logo">📚</div>
+        <h1>سامانه اسامی</h1>
+        <p class="subtitle">
+            برای مشاهده فهرست، یکی از گزینه‌های زیر را انتخاب کنید.
+        </p>
+    </div>
+
+    <div class="choices">
+
+        <button class="choice" onclick="openPage('teachers')">
+            <div class="icon">👨‍🏫</div>
+            <h2>اسامی اساتید</h2>
+            <p>مشاهده فهرست معلمان</p>
+            <span class="count">۱۵ استاد</span>
+        </button>
+
+        <button class="choice" onclick="openPage('students')">
+            <div class="icon">🎓</div>
+            <h2>اسامی دانش‌آموزان</h2>
+            <p>مشاهده فهرست دانش‌آموزان</p>
+            <span class="count">۳۳ دانش‌آموز</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- اساتید -->
+
+<section id="teachers" class="page">
+
+    <button class="back" onclick="goHome()">← بازگشت</button>
+
+    <div class="header">
+        <h1>👨‍🏫 اسامی اساتید</h1>
+        <p class="subtitle">فهرست اساتید مدرسه</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong>۱۵</strong>
+            <span>تعداد اساتید</span>
+        </div>
+    </div>
+
+    <input class="search" placeholder="🔍 جست‌وجوی نام استاد..."
+    oninput="searchTable(this,'teacherRows')">
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>ردیف</th>
+                    <th>نام استاد</th>
+                </tr>
+            </thead>
+            <tbody id="teacherRows">
+                <tr><td class="number">۱</td><td class="name">اسماعیل صادقی</td></tr>
+                <tr><td class="number">۲</td><td class="name">محمد افشار</td></tr>
+                <tr><td class="number">۳</td><td class="name">حسن حیدریان</td></tr>
+                <tr><td class="number">۴</td><td class="name">حسین پورحبیبی</td></tr>
+                <tr><td class="number">۵</td><td class="name">اسماعیل صادقی</td></tr>
+                <tr><td class="number">۶</td><td class="name">علیرضا جعفری</td></tr>
+                <tr><td class="number">۷</td><td class="name">میرابراهیم سید پارسایی</td></tr>
+                <tr><td class="number">۸</td><td class="name">عرشیا زینلی</td></tr>
+                <tr><td class="number">۹</td><td class="name">ناصر عبداللهی</td></tr>
+                <tr><td class="number">۱۰</td><td class="name">حسن حیدریان</td></tr>
+                <tr><td class="number">۱۱</td><td class="name">هادی توکلی</td></tr>
+                <tr><td class="number">۱۲</td><td class="name">محمدرضا برزید</td></tr>
+                <tr><td class="number">۱۳</td><td class="name">عرشیا زینلی</td></tr>
+                <tr><td class="number">۱۴</td><td class="name">ناصر رحمانی</td></tr>
+                <tr><td class="number">۱۵</td><td class="name">حسن حیدریان</td></tr>
+            </tbody>
+        </table>
+        <div class="empty" id="teacherEmpty">استادی پیدا نشد!</div>
+    </div>
+
+</section>
+
+
+<!-- دانش آموزان -->
+
+<section id="students" class="page">
+
+    <button class="back" onclick="goHome()">← بازگشت</button>
+
+    <div class="header">
+        <h1>🎓 اسامی دانش‌آموزان</h1>
+        <p class="subtitle">فهرست دانش‌آموزان کلاس</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong>۳۳</strong>
+            <span>تعداد دانش‌آموزان</span>
+        </div>
+    </div>
+
+    <input class="search" placeholder="🔍 جست‌وجوی نام دانش‌آموز..."
+    oninput="searchTable(this,'studentRows')">
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>ردیف</th>
+                    <th>نام خانوادگی</th>
+                    <th>نام</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentRows">
+                <tr><td class="number">۱</td><td>آقاكثيري</td><td class="name">اميرارسلان</td></tr>
+                <tr><td class="number">۲</td><td>اسدي</td><td class="name">محمدصالح</td></tr>
+                <tr><td class="number">۳</td><td>اسمعيل پور</td><td class="name">امين</td></tr>
+                <tr><td class="number">۴</td><td>ايلكا</td><td class="name">سام</td></tr>
+                <tr><td class="number">۵</td><td>بهاگرد</td><td class="name">كارن</td></tr>
+                <tr><td class="number">۶</td><td>تاجري</td><td class="name">محمدآرين</td></tr>
+                <tr><td class="number">۷</td><td>جعفري سياوشاني</td><td class="name">عليرضا</td></tr>
+                <tr><td class="number">۸</td><td>جهان افروز</td><td class="name">آرتين</td></tr>
+                <tr><td class="number">۹</td><td>حاجي كندي</td><td class="name">ابوالفضل</td></tr>
+                <tr><td class="number">۱۰</td><td>حسيني سفيدابي</td><td class="name">اميرعلي</td></tr>
+                <tr><td class="number">۱۱</td><td>خيرالدين</td><td class="name">اميرعلي</td></tr>
+                <tr><td class="number">۱۲</td><td>دادخواه</td><td class="name">آبتين</td></tr>
+                <tr><td class="number">۱۳</td><td>دادرس</td><td class="name">اميرمحمد</td></tr>
+                <tr><td class="number">۱۴</td><td>دوستي</td><td class="name">محمد</td></tr>
+                <tr><td class="number">۱۵</td><td>رجبي فيني</td><td class="name">آرمين</td></tr>
+                <tr><td class="number">۱۶</td><td>رجبي فيني</td><td class="name">آرتين</td></tr>
+                <tr><td class="number">۱۷</td><td>رشيدي عراقي</td><td class="name">محمدميثاق</td></tr>
+                <tr><td class="number">۱۸</td><td>رضائي</td><td class="name">كيارش</td></tr>
+                <tr><td class="number">۱۹</td><td>روحاني نيا</td><td class="name">اميرحسين</td></tr>
+                <tr><td class="number">۲۰</td><td>زينلي</td><td class="name">محمد</td></tr>
+                <tr><td class="number">۲۱</td><td>سليمي</td><td class="name">محمدعلي</td></tr>
+                <tr><td class="number">۲۲</td><td>عزيزمحمدي</td><td class="name">رادمان</td></tr>
+                <tr><td class="number">۲۳</td><td>قاسمي</td><td class="name">عليرضا</td></tr>
+                <tr><td class="number">۲۴</td><td>قريشيان</td><td class="name">سيدعليرضا</td></tr>
+                <tr><td class="number">۲۵</td><td>قصراني نژاد</td><td class="name">طاها</td></tr>
+                <tr><td class="number">۲۶</td><td>كاشي الاشتي</td><td class="name">برديا</td></tr>
+                <tr><td class="number">۲۷</td><td>كاكاوند</td><td class="name">برديا</td></tr>
+                <tr><td class="number">۲۸</td><td>كماري</td><td class="name">آريان</td></tr>
+                <tr><td class="number">۲۹</td><td>محمدي زاده</td><td class="name">علي</td></tr>
+                <tr><td class="number">۳۰</td><td>مقدم صابر</td><td class="name">آرتين</td></tr>
+                <tr><td class="number">۳۱</td><td>منيري</td><td class="name">محمدحسن</td></tr>
+                <tr><td class="number">۳۲</td><td>يعقوبي</td><td class="name">حسين</td></tr>
+                <tr><td class="number">۳۳</td><td>پوراسفنديارگزانه</td><td class="name">اميرمحمد</td></tr>
+            </tbody>
+        </table>
+        <div class="empty" id="studentEmpty">دانش‌آموزی پیدا نشد!</div>
+    </div>
+
+</section>
+
+<div class="footer">
+    طراحی شده با ❤️
+</div>
+
+</div>
+
+<script>
+
+function openPage(id) {
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome() {
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById('home').classList.add('active');
+
+    document.querySelectorAll('.search').forEach(input => {
+        input.value = '';
+        input.dispatchEvent(new Event('input'));
+    });
+
+    window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function searchTable(input, tableId) {
+    const rows = document.querySelectorAll('#' + tableId + ' tr');
+    const emptyId = tableId === 'teacherRows'
+        ? 'teacherEmpty'
+        : 'studentEmpty';
+
+    const empty = document.getElementById(emptyId);
+    const query = input.value.trim().toLowerCase();
+
+    let count = 0;
+
+    rows.forEach(row => {
+        const match = row.innerText.toLowerCase().includes(query);
+        row.style.display = match ? '' : 'none';
+
+        if(match) count++;
+    });
+
+    empty.style.display = count === 0 ? 'block' : 'none';
+}
+
+</script>
+
+</body>
+</html>
